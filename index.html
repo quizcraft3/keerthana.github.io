@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour notre chère Madame 🌷</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #e9b9c8;
+  --rose: #b66f87;
+  --cream: #fff8f5;
+  --dark: #654c56;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: Poppins, sans-serif;
+  overflow-x: hidden;
+}
+
+.petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  animation: fall linear infinite;
+  color: #d58ba5;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(500deg);
+  }
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  font-family: "Great Vibes", cursive;
+  font-size: 30px;
+  color: var(--rose);
+  background: #fffaf8;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg,#fff8f5,#f8e3eb);
+}
+
+.hero h1 {
+  font: 500 clamp(45px,8vw,85px)/1.1 "Playfair Display",serif;
+  color: var(--rose);
+}
+
+.hero h1 span {
+  font-family: "Great Vibes",cursive;
+  font-size: 1.2em;
+}
+
+.hero p {
+  font: italic 22px "Playfair Display",serif;
+}
+
+button {
+  border: none;
+  background: var(--rose);
+  color: white;
+  padding: 14px 27px;
+  border-radius: 30px;
+  cursor: pointer;
+  font: 500 14px Poppins,sans-serif;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: #94536c;
+}
+
+section {
+  padding: 85px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font: 500 clamp(35px,6vw,55px) "Playfair Display",serif;
+  color: var(--rose);
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #967e87;
+  margin-bottom: 45px;
+}
+
+.letter-section { background: white; }
+
+.envelope {
+  width: min(340px,90%);
+  height: 220px;
+  background: #efc3d1;
+  margin: 50px auto;
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 15px 35px #b66f8725;
+}
+
+.envelope::before {
+  content: "♡";
+  position: absolute;
+  z-index: 3;
+  top: 42%;
+  left: 45%;
+  color: white;
+  font-size: 35px;
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #d995ac;
+  clip-path: polygon(0 0,100% 0,50% 60%);
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 2;
+}
+
+.paper {
+  position: absolute;
+  background: white;
+  width: 90%;
+  left: 5%;
+  top: 5%;
+  height: 90%;
+  padding: 15px;
+  overflow: auto;
+  transition: transform 1s;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .paper {
+  transform: translateY(-145px);
+}
+
+.paper h3 {
+  font: 28px "Great Vibes",cursive;
+  color: var(--rose);
+}
+
+.paper p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.gallery-card {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px #b66f8715;
+}
+
+.gallery-card .photo {
+  min-height: 170px;
+  background: #f7e3e9;
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.gallery-card h3 {
+  font: 22px "Playfair Display",serif;
+  color: var(--rose);
+}
+
+.messages {
+  background: #fff;
+}
+
+.message-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 18px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.message {
+  background: #fff5f6;
+  border: 1px solid #f1dce3;
+  padding: 25px;
+  border-radius: 16px;
+  font: italic 18px/1.6 "Playfair Display",serif;
+}
+
+.message small {
+  display: block;
+  margin-top: 20px;
+  font: 11px Poppins,sans-serif;
+  color: var(--rose);
+}
+
+.video-section {
+  background: #f8e9ed;
+}
+
+.video-box {
+  max-width: 750px;
+  aspect-ratio: 16/9;
+  margin: auto;
+  background: linear-gradient(135deg,#e8c0cd,#fff0f1);
+  border: 8px solid white;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.final {
+  background: linear-gradient(135deg,#fff8f5,#f6e2e9);
+}
+
+.final h2 {
+  font: 500 clamp(40px,7vw,70px) "Playfair Display",serif;
+  color: var(--rose);
+}
+
+.final .script {
+  font: 40px "Great Vibes",cursive;
+}
+
+.hidden-message {
+  display: none;
+  margin: 30px auto;
+  max-width: 550px;
+  line-height: 2;
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+}
+
+.hidden-message.show {
+  display: block;
+  animation: appear 1s;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  background: white;
+  color: var(--rose);
+}
+
+@media(max-width:600px) {
+  section { padding: 65px 17px; }
+  .hero { min-height: 80vh; }
+  .envelope { height: 200px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="petals" id="petals"></div>
+
+<header>Avec amour 🌷</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p>UNE PETITE SURPRISE...</p>
+    <h1>Pour notre<br><span>chère Madame</span></h1>
+    <p>Un petit coin de douceur, rien que pour vous.</p>
+    <br>
+    <button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+      Découvrir votre surprise ♡
+    </button>
+    <p>Fait avec amour par vos élèves</p>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section" id="letter">
+  <p>01 · UNE LETTRE DU CŒUR</p>
+  <h2 class="section-title">Un message pour vous 💌</h2>
+  <p class="subtitle">Cliquez sur l'enveloppe pour découvrir votre lettre.</p>
+
+  <div class="envelope" id="envelope" onclick="this.classList.toggle('open')">
+    <div class="paper">
+      <h3>Chère Madame,</h3>
+      <p>Vous nous manquez beaucoup !</p>
+      <p>Merci pour votre gentillesse, votre patience et tous les beaux moments partagés en classe.</p>
+      <p>Nous vous envoyons nos pensées les plus douces et beaucoup d'amour.</p>
+      <p>Prenez bien soin de vous et de votre petit trésor.</p>
+      <p><b>Avec toute notre affection,<br>Vos élèves ❤️</b></p>
+    </div>
+    <div class="flap"></div>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section>
+  <p>02 · NOS SOUVENIRS</p>
+  <h2 class="section-title">Des petits moments, de grands souvenirs</h2>
+  <p class="subtitle">Notre belle aventure en français.</p>
+
+  <div class="gallery">
+    <div class="gallery-card">
+      <!-- Replace this emoji with your class photo -->
+      <div class="photo">📚🌷</div>
+      <h3>Nos cours de français</h3>
+      <p>Chaque leçon est une nouvelle découverte.</p>
+    </div>
+
+    <div class="gallery-card">
+      <div class="photo">☕📝</div>
+      <h3>Nos petits moments</h3>
+      <p>Les sourires et les belles histoires.</p>
+    </div>
+
+    <div class="gallery-card">
+      <div class="photo">🗼💌</div>
+      <h3>Notre famille française</h3>
+      <p>Une classe remplie de beaux souvenirs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT MESSAGES -->
+<section class="messages">
+  <p>03 · QUELQUES MOTS D'AMOUR</p>
+  <h2 class="section-title">De chacun de nous ❤️</h2>
+  <p class="subtitle">Des petits messages, beaucoup d'affection.</p>
+
+  <div class="message-grid">
+    <div class="message">
+      Votre sourire nous manque !
+      <small>— Prénom 1</small>
+    </div>
+
+    <div class="message">
+      Vous êtes une enseignante formidable !
+      <small>— Prénom 2</small>
+    </div>
+
+    <div class="message">
+      Merci pour votre gentillesse.
+      <small>— Prénom 3</small>
+    </div>
+
+    <div class="message">
+      Prenez bien soin de vous !
+      <small>— Prénom 4</small>
+    </div>
+
+    <div class="message">
+      Nous avons hâte de vous revoir !
+      <small>— Prénom 5</small>
+    </div>
+
+    <div class="message">
+      Nous pensons très fort à vous !
+      <small>— Prénom 6</small>
+    </div>
+  </div>
+</section>
+
+<!-- AI VIDEO -->
+<section class="video-section">
+  <p>04 · UN PETIT FILM POUR VOUS</p>
+  <h2 class="section-title">Une surprise en images 🎬</h2>
+  <p class="subtitle">Notre petite vidéo spécialement créée pour vous.</p>
+
+  <div class="video-box">
+    <!-- Add your video file here -->
+    <!-- Example: <video controls playsinline><source src="assets/video.mp4" type="video/mp4"></video> -->
+    <div>
+      <h2>▶</h2>
+      <p>Notre vidéo apparaîtra ici ♡</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL SURPRISE -->
+<section class="final">
+  <p>05 · UN DERNIER PETIT MOT</p>
+  <h2>Nous vous aimons,<br>Madame !</h2>
+  <div class="script">Avec tout notre amour 🌸</div>
+
+  <br><br>
+
+  <button onclick="revealSurprise()">
+    Ouvrir votre dernière surprise ✨
+  </button>
+
+  <div class="hidden-message" id="surprise">
+    <h2>Chère Madame ❤️</h2>
+    <p>
+      Vous avez une place toute spéciale dans nos cœurs.
+      Merci d'être vous.
+      Nous vous envoyons un immense bouquet de tendresse,
+      de courage et de bonheur.
+    </p>
+    <h3>Gros bisous et à bientôt !</h3>
+    <p>Vos élèves 🌷</p>
+  </div>
+</section>
+
+<footer>
+  FAIT AVEC ❤️ PAR VOS ÉLÈVES<br>
+  Une classe · Une famille · Beaucoup d'amour
+</footer>
+
+<script>
+// Floating flowers and petals
+const petals = document.getElementById("petals");
+const symbols = ["🌸","✿","♡","🌷","❀"];
+
+for(let i=0;i<22;i++){
+  const p = document.createElement("span");
+  p.className = "petal";
+  p.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+  p.style.left = Math.random()*100+"%";
+  p.style.fontSize = (12+Math.random()*15)+"px";
+  p.style.animationDuration = (10+Math.random()*15)+"s";
+  p.style.animationDelay = (-Math.random()*20)+"s";
+  petals.appendChild(p);
+}
+
+// Final surprise
+function revealSurprise(){
+  const box = document.getElementById("surprise");
+  box.classList.toggle("show");
+
+  if(box.classList.contains("show")){
+    for(let i=0;i<25;i++){
+      const heart = document.createElement("span");
+      heart.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+      heart.style.position="fixed";
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.top="100vh";
+      heart.style.fontSize="25px";
+      heart.style.zIndex="100";
+      heart.style.transition="transform 3s, opacity 3s";
+      document.body.appendChild(heart);
+
+      setTimeout(()=>{
+        heart.style.transform="translateY(-110vh) rotate(360deg)";
+        heart.style.opacity="0";
+      },50);
+
+      setTimeout(()=>heart.remove(),3200);
+    }
+  }
+}
+</script>
+
+</body>
+</html>
